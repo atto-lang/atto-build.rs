@@ -5,3 +5,11 @@ Initial component extraction candidate. The CLI entrypoint is the exact existing
 Scope remains function-coverage Wasm build, not universal multi-backend build. The dependency lock is not yet resolved, and direct vs launcher-mediated real operation parity is pending. The descriptor is metadata only, not release catalog admission.
 
 Run `cargo build` and `cargo test` to qualify the candidate and commit a Cargo-resolved lock before release. No source code was copied from private repositories.
+
+## CLI command and option reference
+
+Canonical launcher: `atto build FILE --coverage=functions -o OUTPUT.wasm [--compiler PROGRAM]`.
+
+This PR's standalone candidate uses the identical pinned parser as that launcher, with binary spelling `atto-build` instead of `atto build`. The only coverage mode is `functions`; the output path (`-o` or `--output`) and source file are required. An optional explicit compiler executable overrides the pinned compiler. Output must not already exist. `-h/--help` and `-V/--version` come from clap. This is a bounded instrumented Wasm build, not a general build engine. The parser blob at the pinned dependency is b16d0414568f7e07daff816eafcfc3985d97012f.
+
+Historical Zed-first build/cache contracts and static/dynamic/mixed linking proposals remain in [launcher #61](https://github.com/atto-lang/atto-cli/pull/61) and [#62](https://github.com/atto-lang/atto-cli/pull/62); these do not add supported flags to this candidate. Central [CLI recovery #6](https://github.com/atto-lang/atto-cli-spec.md/pull/6). Source inspection only; no new executed test claim.
