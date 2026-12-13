@@ -1,0 +1,11 @@
+[package]
+name = "atto-build"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+license = "MIT"
+
+[dependencies]
+clap = { version = "=4.5.48", features = ["derive", "env"] }
+oreslang-cli = { git = "https://github.com/atto-lang/atto-cli.git", rev = "4be4ea28a1bd88c07877a15c84b908f402455dce" }

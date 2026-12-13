@@ -1,0 +1,32 @@
+name: Component extraction candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify candidate
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+      - name: Resolve and compile candidate (not release qualification)
+        run: |
+          cargo build
+          cargo test
+          cargo run -- --help
+          cargo run -- --version
+      - name: Required invalid input
+        shell: bash
+        run: |
+          set +e
+          cargo run -- --unknown-component-flag
+          code=$?
+          test "$code" -eq 2
